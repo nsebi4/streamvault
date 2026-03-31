@@ -1,0 +1,255 @@
+/* Fonts — Satoshi body + General Sans headings */
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@300,400,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* StreamVault — deep navy slate + electric blue */
+    --background: 222 28% 6%;
+    --foreground: 210 20% 90%;
+
+    --card: 222 24% 9%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 222 24% 9%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 211 100% 58%;
+    --primary-foreground: 222 28% 6%;
+
+    --secondary: 222 20% 14%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 222 20% 13%;
+    --muted-foreground: 215 14% 48%;
+
+    --accent: 222 20% 17%;
+    --accent-foreground: 210 20% 90%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 90%;
+
+    --border: 222 18% 14%;
+    --input: 222 18% 14%;
+    --ring: 211 100% 58%;
+    --radius: 0.5rem;
+
+    /* Custom design tokens */
+    --sv-bg:           #090d14;
+    --sv-surface:      #0e1520;
+    --sv-surface-2:    #131d2b;
+    --sv-surface-3:    #192333;
+    --sv-border:       #1e2d40;
+    --sv-border-soft:  #172030;
+    --sv-text:         #dce8f5;
+    --sv-text-muted:   #5b7a9a;
+    --sv-text-faint:   #243347;
+    --sv-blue:         #3b9eff;
+    --sv-blue-dim:     #1e7dd4;
+    --sv-blue-glow:    rgba(59, 158, 255, 0.15);
+    --sv-blue-pale:    rgba(59, 158, 255, 0.06);
+    --sv-cyan:         #00d4ff;
+  }
+
+  .dark {
+    --background: 222 28% 6%;
+    --foreground: 210 20% 90%;
+    --card: 222 24% 9%;
+    --card-foreground: 210 20% 90%;
+    --popover: 222 24% 9%;
+    --popover-foreground: 210 20% 90%;
+    --primary: 211 100% 58%;
+    --primary-foreground: 222 28% 6%;
+    --secondary: 222 20% 14%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 222 20% 13%;
+    --muted-foreground: 215 14% 48%;
+    --accent: 222 20% 17%;
+    --accent-foreground: 210 20% 90%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 90%;
+    --border: 222 18% 14%;
+    --input: 222 18% 14%;
+    --ring: 211 100% 58%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Satoshi', 'Inter', sans-serif;
+    background-color: var(--sv-bg);
+    color: var(--sv-text);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: 'General Sans', 'Satoshi', sans-serif;
+    font-weight: 600;
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--sv-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sv-text-muted); }
+
+/* ─── Skeleton ──────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--sv-surface) 25%,
+    var(--sv-surface-2) 50%,
+    var(--sv-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* ─── Hero gradient ─────────────────────────────────────────────────────────── */
+.hero-gradient {
+  background:
+    linear-gradient(to right,
+      rgba(9, 13, 20, 0.97) 0%,
+      rgba(9, 13, 20, 0.72) 48%,
+      rgba(9, 13, 20, 0.08) 100%),
+    linear-gradient(to top,
+      rgba(9, 13, 20, 1.0) 0%,
+      rgba(9, 13, 20, 0.0) 30%);
+}
+
+/* ─── Content card ──────────────────────────────────────────────────────────── */
+.content-card {
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow  0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.content-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  z-index: 10;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7),
+              0 0 0 1px rgba(59, 158, 255, 0.2);
+}
+
+/* ─── Horizontal scroll row ─────────────────────────────────────────────────── */
+.content-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.content-row::-webkit-scrollbar { display: none; }
+
+/* ─── Primary blue button ───────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--sv-blue);
+  color: #090d14;
+  font-weight: 700;
+  font-family: 'Satoshi', sans-serif;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+}
+.btn-primary:hover {
+  background: #5bb0ff;
+  box-shadow: 0 0 20px rgba(59, 158, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+/* ─── Ghost button ──────────────────────────────────────────────────────────── */
+.btn-ghost {
+  background: rgba(59, 158, 255, 0.08);
+  color: var(--sv-text);
+  border: 1px solid rgba(59, 158, 255, 0.2);
+  font-weight: 600;
+  font-family: 'Satoshi', sans-serif;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  backdrop-filter: blur(12px);
+}
+.btn-ghost:hover {
+  background: rgba(59, 158, 255, 0.14);
+  border-color: rgba(59, 158, 255, 0.35);
+}
+
+/* ─── Nav blur ──────────────────────────────────────────────────────────────── */
+.nav-blur {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: rgba(9, 13, 20, 0.90);
+  border-bottom: 1px solid var(--sv-border);
+}
+
+/* ─── Page fade ─────────────────────────────────────────────────────────────── */
+.page-fade-in {
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Progress bar ──────────────────────────────────────────────────────────── */
+.progress-bar { height: 2px; background: var(--sv-surface-3); border-radius: 0 0 8px 8px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: var(--sv-blue); transition: width 0.3s ease; }
+
+/* ─── Genre pill ────────────────────────────────────────────────────────────── */
+.genre-pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  background: var(--sv-surface-2);
+  color: var(--sv-text-muted);
+  border: 1px solid var(--sv-border);
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.genre-pill:hover {
+  border-color: var(--sv-blue);
+  color: var(--sv-blue);
+  background: var(--sv-blue-pale);
+}
+
+/* ─── Blue accent line ──────────────────────────────────────────────────────── */
+.accent-line {
+  width: 28px;
+  height: 2px;
+  background: var(--sv-blue);
+  border-radius: 1px;
+  display: inline-block;
+  opacity: 0.8;
+}
+
+/* ─── Type badge ────────────────────────────────────────────────────────────── */
+.badge-film   { background: rgba(59,158,255,0.15); color: #3b9eff; border: 1px solid rgba(59,158,255,0.25); }
+.badge-show   { background: rgba(0,212,255,0.12);  color: #00d4ff; border: 1px solid rgba(0,212,255,0.22); }
+
+/* ─── Section eyebrow ───────────────────────────────────────────────────────── */
+.section-label {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sv-blue);
+}
+
+/* ─── Glow card (featured) ──────────────────────────────────────────────────── */
+.featured-glow {
+  box-shadow: 0 0 60px rgba(59, 158, 255, 0.08), 0 0 0 1px rgba(59, 158, 255, 0.1);
+}
+
+/* ─── Video scrubber ────────────────────────────────────────────────────────── */
+input[type="range"].blue-range {
+  accent-color: var(--sv-blue);
+}
